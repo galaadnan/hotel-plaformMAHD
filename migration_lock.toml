@@ -1,0 +1,9 @@
+#!/bin/bash
+# Creates the dedicated n8n database on first PostgreSQL start.
+# This script runs automatically when the data directory is empty.
+set -e
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+    CREATE DATABASE n8n_db;
+    GRANT ALL PRIVILEGES ON DATABASE n8n_db TO "$POSTGRES_USER";
+EOSQL
